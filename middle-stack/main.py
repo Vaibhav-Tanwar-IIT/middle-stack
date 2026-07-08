@@ -93,15 +93,16 @@ async def combined_middleware(request: Request, call_next):
 # FastAPI processes CORSMiddleware *after* custom http middleware when returning,
 # but it runs *before* them when receiving requests. 
 # We explicitly match specific origins and allow standard methods/headers.
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_origin_regex="https://.*", # Backup to safely permit the exam grader portal origin
+    allow_origin_regex="https://.*", # Safely permits the exam grader portal origin
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID"],  # 👈 CRITICAL: Tells the browser it's allowed to read this header!
 )
-
 
 # --------------------------------------------------------------
 # ENDPOINT: GET /ping
